@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+{% load static %}
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نمونه رابط کاربری</title>
+
+  <!-- فونت فارسی -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5.0.18/index.css"
+  />
+
+  <!-- فایل CSS خودت -->
+  <link rel="stylesheet" href="{% static "css/style.css" %}" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#" class="brand">
+        <span class="chip">پلتفرم بازار</span>
+      </a>
+
+      <nav class="nav">
+        <div class="nav-links">
+          <a href="#" class="nav-link is-active">خانه</a>
+          <a href="#" class="nav-link">بازارها</a>
+          <a href="#" class="nav-link">تحلیل‌ها</a>
+          <a href="#" class="nav-link">دیده‌بان</a>
+          <a href="#" class="nav-link">قیمت‌ها</a>
+          <a href="#" class="nav-link">بلاگ</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" aria-label="جستجو">⌕</button>
+        <button class="btn btn-secondary btn-sm" id="themeToggle">تغییر تم</button>
+        <button class="btn btn-primary btn-sm">شروع رایگان</button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="منو">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" class="nav-link">خانه</a>
+      <a href="#" class="nav-link">بازارها</a>
+      <a href="#" class="nav-link">تحلیل‌ها</a>
+      <a href="#" class="nav-link">دیده‌بان</a>
+      <a href="#" class="nav-link">قیمت‌ها</a>
+      <a href="#" class="nav-link">بلاگ</a>
+      <a href="#" class="nav-link">ارتباط با ما</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <span class="chip">پلتفرم تحلیل بازار</span>
+        <h1 class="hero__title">بهترین تصمیم‌ها با تحقیق دقیق ساخته می‌شوند.</h1>
+        <p class="hero__subtitle">
+          داده‌های بازار، تحلیل تکنیکال، دیده‌بان قیمت، لیست‌های شخصی و ابزارهای بررسی روند
+          را در یک محیط سریع، مدرن و کاربرپسند داشته باش.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#" class="btn btn-primary btn-lg">شروع رایگان</a>
+          <a href="#" class="btn btn-secondary btn-lg">مشاهده امکانات</a>
+        </div>
+      </div>
+
+      <div class="hero__card">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card__body">
+              <div class="stat">
+                <span class="stat__label">شاخص کل</span>
+                <strong class="stat__value">۲,۳۴۸,۱۲۰</strong>
+                <span class="stat__delta up">+۲.۳٪</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__body">
+              <div class="stat">
+                <span class="stat__label">بیت‌کوین</span>
+                <strong class="stat__value dir-ltr">$104,250</strong>
+                <span class="stat__delta up">+۱.۱٪</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__body">
+              <div class="stat">
+                <span class="stat__label">طلا</span>
+                <strong class="stat__value dir-ltr">$2,356</strong>
+                <span class="stat__delta down">-۰.۴٪</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__body">
+              <div class="stat">
+                <span class="stat__label">دلار</span>
+                <strong class="stat__value">۸۲,۴۰۰ تومان</strong>
+                <span class="stat__delta up">+۰.۸٪</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Cards -->
+  <section class="section">
+    <div class="container">
+      <div class="flex items-center justify-between gap-4" style="margin-bottom: 1rem;">
+        <div>
+          <h2 class="h2">خلاصه بازار</h2>
+          <p class="muted">نمونه‌ای از کارت‌ها برای بخش‌های اصلی سایت</p>
+        </div>
+        <a href="#" class="btn btn-soft btn-sm">مشاهده همه</a>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card__body">
+            <span class="chip">شاخص‌ها</span>
+            <h3 class="card__title" style="margin-top: .75rem;">بررسی شاخص‌های مهم</h3>
+            <p class="card__meta">وضعیت شاخص کل، هم‌وزن، نزدک، S&P 500 و موارد دیگر</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body">
+            <span class="chip">رمزارز</span>
+            <h3 class="card__title" style="margin-top: .75rem;">بازار کریپتو</h3>
+            <p class="card__meta">قیمت لحظه‌ای، دامیننس، حجم معاملات و روندهای مهم</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body">
+            <span class="chip">کالاها</span>
+            <h3 class="card__title" style="margin-top: .75rem;">طلا، نفت و فلزات</h3>
+            <p class="card__meta">تحلیل و رصد بازار کالاهای جهانی در یک نمای سریع</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="section">
+    <div class="container">
+      <div style="margin-bottom: 1rem;">
+        <h2 class="h2">جدول قیمت‌ها</h2>
+        <p class="muted">نمونه استایل جدول برای داده‌های مالی</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>نماد</th>
+              <th>نام</th>
+              <th>قیمت</th>
+              <th>تغییر</th>
+              <th>وضعیت</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dir-ltr">BTCUSD</td>
+              <td>بیت‌کوین</td>
+              <td class="dir-ltr">$104,250</td>
+              <td style="color: var(--success);">+1.10%</td>
+              <td>صعودی</td>
+            </tr>
+            <tr>
+              <td class="dir-ltr">XAUUSD</td>
+              <td>طلا</td>
+              <td class="dir-ltr">$2,356</td>
+              <td style="color: var(--danger);">-0.40%</td>
+              <td>اصلاح</td>
+            </tr>
+            <tr>
+              <td class="dir-ltr">USDIRR</td>
+              <td>دلار</td>
+              <td>۸۲,۴۰۰ تومان</td>
+              <td style="color: var(--success);">+0.80%</td>
+              <td>صعودی</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div>
+          <h2 class="h2">عضویت در خبرنامه</h2>
+          <p class="muted" style="margin-top: .75rem;">
+            برای دریافت تحلیل‌های جدید، خبرهای بازار و به‌روزرسانی امکانات عضو شو.
+          </p>
+        </div>
+
+        <form class="form">
+          <div class="field">
+            <label class="label" for="name">نام</label>
+            <input class="input" id="name" type="text" placeholder="مثلاً علی رضایی" />
+          </div>
+
+          <div class="field">
+            <label class="label" for="email">ایمیل</label>
+            <input class="input dir-ltr" id="email" type="email" placeholder="name@example.com" />
+          </div>
+
+          <div class="field">
+            <label class="label" for="message">پیام</label>
+            <textarea class="textarea" id="message" placeholder="نظرت را بنویس..."></textarea>
+          </div>
+
+          <button class="btn btn-primary">ارسال</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community / Ideas -->
+  <section class="section">
+    <div class="container">
+      <div style="margin-bottom: 1rem;">
+        <h2 class="h2">ایده‌ها و تحلیل‌ها</h2>
+        <p class="muted">نمونه کارت‌های محتوایی برای مقالات یا تحلیل‌های کاربران</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card__body">
+            <span class="chip">تحلیل تکنیکال</span>
+            <h3 class="card__title" style="margin-top: .75rem;">آیا بیت‌کوین آماده شکست سقف جدید است؟</h3>
+            <p class="card__meta">بررسی روند، حجم معاملات و نواحی مهم حمایت و مقاومت</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body">
+            <span class="chip">بازار سهام</span>
+            <h3 class="card__title" style="margin-top: .75rem;">واکنش شاخص کل به محدوده مقاومتی</h3>
+            <p class="card__meta">سناریوهای احتمالی برای ادامه حرکت بازار در کوتاه‌مدت</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body">
+            <span class="chip">کالایی</span>
+            <h3 class="card__title" style="margin-top: .75rem;">چشم‌انداز قیمت طلا در هفته آینده</h3>
+            <p class="card__meta">بررسی عوامل کلان، نرخ بهره و واکنش بازارهای جهانی</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__title">پلتفرم بازار</div>
+        <p class="muted">
+          ابزارهای تحلیل، داده‌های مالی و تجربه کاربری مدرن برای معامله‌گران و سرمایه‌گذاران.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer__title">محصول</div>
+        <a href="#" class="footer__link">نمودارها</a><br />
+        <a href="#" class="footer__link">بازارها</a><br />
+        <a href="#" class="footer__link">دیده‌بان</a>
+      </div>
+
+      <div>
+        <div class="footer__title">منابع</div>
+        <a href="#" class="footer__link">بلاگ</a><br />
+        <a href="#" class="footer__link">راهنما</a><br />
+        <a href="#" class="footer__link">سوالات متداول</a>
+      </div>
+
+      <div>
+        <div class="footer__title">ارتباط</div>
+        <a href="#" class="footer__link">تماس با ما</a><br />
+        <a href="#" class="footer__link">همکاری</a><br />
+        <a href="#" class="footer__link">حریم خصوصی</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const themeToggle = document.getElementById("themeToggle");
+    const html = document.documentElement;
+
+    menuToggle?.addEventListener("click", () => {
+      mobileMenu.classList.toggle("is-open");
+    });
+
+    themeToggle?.addEventListener("click", () => {
+      const current = html.getAttribute("data-theme");
+      html.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
