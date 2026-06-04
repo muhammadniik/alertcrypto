@@ -1,8 +1,3 @@
-/* =========================================================
-   TradingView-like UI Kit
-   Responsive | Dark / Light | CSS Variables
-   ========================================================= */
-
 /* =========================
    1) Design Tokens
    ========================= */
@@ -152,6 +147,7 @@ body {
   line-height: 1.5;
   font-size: var(--text-base);
   transition: background var(--transition-base), color var(--transition-base);
+  overflow-x: hidden;
 }
 
 img,
@@ -714,12 +710,8 @@ h4,
   border: 0;
 }
 
-
-
-
-
 /* =========================
-   RTL / Persian Support
+   RTL / Persian Support (اصلاح شده - بدون ریورس اضافی)
    ========================= */
 
 :root {
@@ -748,13 +740,25 @@ body.rtl {
   unicode-bidi: embed;
 }
 
-html[dir="rtl"] .nav,
-html[dir="rtl"] .nav-links,
-html[dir="rtl"] .header__actions,
-html[dir="rtl"] .hero__actions,
-/* html[dir="rtl"] .flex {
+/* فقط جاییکه نیاز است ریورس کنیم */
+html[dir="rtl"] .hero__actions {
   flex-direction: row-reverse;
-} */
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .hero__actions {
+    flex-direction: column;
+  }
+}
+
+/* بقیه المان‌ها بدون ریورس */
+html[dir="rtl"] .header__inner,
+html[dir="rtl"] .header__actions,
+html[dir="rtl"] .nav-links,
+html[dir="rtl"] .brand {
+  flex-direction: row; /* مقدار پیش‌فرض */
+  justify-content: space-between; /* در صورت نیاز */
+}
 
 html[dir="rtl"] .justify-between {
   justify-content: space-between;
@@ -767,10 +771,6 @@ html[dir="rtl"] .table td {
 
 html[dir="rtl"] .mobile-menu .nav-link {
   justify-content: space-between;
-}
-
-html[dir="rtl"] .brand {
-  flex-direction: row-reverse;
 }
 
 /* =========================
@@ -902,35 +902,72 @@ html[dir="rtl"] .brand {
   }
 }
 
+/* =========================
+   16) Toast Styles
+   ========================= */
+.toast-container {
+  position: fixed;
+  top: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+}
 
+.toast-message {
+  min-width: 280px;
+  max-width: 500px;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: var(--text-sm);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: opacity var(--transition-slow) ease,
+              transform var(--transition-slow) ease;
+  animation: slideDown var(--transition-slow) ease;
+}
 
+.toast-message.success {
+  background-color: var(--success);
+}
 
+.toast-message.error {
+  background-color: var(--danger);
+}
 
-/* =========================================================
-   PATCH FIX — add this at the END of your current CSS file
-   ========================================================= */
+.toast-message.warning {
+  background-color: var(--warning);
+  color: var(--text);
+}
 
-/* 1) Prevent horizontal overflow */
+.toast-message.info {
+  background-color: var(--info);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-2 * var(--space-8)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   17) Final patches (overflow, wrapping)
+   ========================= */
 html,
 body {
   max-width: 100%;
   overflow-x: hidden;
 }
 
-body {
-  overflow-wrap: break-word;
-}
-
-img,
-svg,
-video,
-canvas,
-iframe {
-  max-width: 100%;
-  height: auto;
-}
-
-/* 2) Let flex/grid children shrink properly */
 .container,
 .header__inner,
 .hero__grid,
@@ -951,60 +988,17 @@ iframe {
   min-width: 0;
 }
 
-/* 3) Prevent long text from breaking layout */
 h1, h2, h3, h4, h5, h6,
-p,
-a,
-span,
-button,
-label,
-td,
-th,
-small,
-strong {
+p, a, span, button, label, td, th, small, strong {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
-/* 4) Buttons should not overflow */
 .btn {
   max-width: 100%;
   white-space: normal;
 }
 
-/* 5) Allow wrapping where needed */
-.header__actions,
-.hero__actions {
-  flex-wrap: wrap;
-}
-
-/* 6) Safer RTL
-   IMPORTANT: this cancels the dangerous rule:
-   html[dir="rtl"] .flex { flex-direction: row-reverse; }
-*/
-html[dir="rtl"] .flex {
-  flex-direction: initial !important;
-}
-
-html[dir="rtl"] .nav,
-html[dir="rtl"] .nav-links,
-html[dir="rtl"] .header__actions,
-html[dir="rtl"] .brand {
-  flex-direction: row-reverse;
-}
-
-/* prevent hero actions conflict in mobile */
-html[dir="rtl"] .hero__actions {
-  flex-direction: row-reverse;
-}
-
-@media (max-width: 768px) {
-  html[dir="rtl"] .hero__actions {
-    flex-direction: column;
-  }
-}
-
-/* 7) Tables should scroll instead of overflow */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -1013,66 +1007,3 @@ html[dir="rtl"] .hero__actions {
 .table {
   min-width: 640px;
 }
-
-/* 8) Mobile fixes */
-@media (max-width: 768px) {
-  .grid-2,
-  .grid-3,
-  .grid-4,
-  .hero__grid,
-  .footer__grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .hero__actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero__actions .btn,
-  .form .btn {
-    width: 100%;
-  }
-
-  .hero__title,
-  .hero__subtitle {
-    max-width: 100%;
-  }
-
-  .container {
-    width: min(100% - 1rem, var(--container-max));
-  }
-}
-
-@media (max-width: 480px) {
-  .header__inner {
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-  .header__actions {
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-  }
-
-  /* cancel old rule: .btn { width:100% } */
-  .btn {
-    width: auto !important;
-  }
-
-  .header__actions .btn {
-    width: auto !important;
-    min-width: 0;
-    padding-inline: 0.75rem;
-  }
-
-  .hero__actions .btn,
-  .form .btn {
-    width: 100% !important;
-  }
-
-  .icon-btn {
-    flex: 0 0 auto;
-  }
-}
-

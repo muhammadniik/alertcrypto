@@ -17,7 +17,7 @@ class User(AbstractUser):
 
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, verbose_name='کاربر')
-    is_alerts_suspended = models.BooleanField('هشدارها معلق است؟', default=False)
+   
     
     class Meta:
         verbose_name = 'پروفایل کاربر'

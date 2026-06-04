@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}
+عضویت
+{% endblock title %}
+
+{% block content %}
+
+<div class="card" style="max-width: 420px; margin: 3rem auto; padding: 1.5rem;">
+    <div class="card__body">
+        <h2 class="h4" style="margin-bottom: 1.5rem;">عضویت</h2>
+
+        {% if form.non_field_errors %}
+            <div class="alert" style="color: var(--danger); background: var(--primary-soft); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 1rem; font-size: var(--text-sm);">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="post" class="form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="field-errors" style="color: var(--danger); font-size: var(--text-sm); margin-top: 0.25rem;">
+                            {% for error in field.errors %}
+                                {{ error }}<br>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                عضویت
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">
+            قبلاً حساب دارید؟
+            <a href="{% url 'login' %}" style="color: var(--primary);">ورود</a>
+        </p>
+    </div>
+</div>
+
+{% endblock content %}

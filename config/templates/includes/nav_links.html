@@ -1,0 +1,13 @@
+<a href="#" class="nav-link is-active">خانه</a>
+<a href="#" class="nav-link">بازارها</a>
+<a href="#" class="nav-link">تحلیل‌ها</a>
+<a href="#" class="nav-link">دیده‌بان</a>
+<a href="#" class="nav-link">قیمت‌ها</a>
+<a href="#" class="nav-link">بلاگ</a>
+{% if user.is_authenticated %}
+<a href="{% url 'logout' %}" class="nav-link">Logout</a>
+
+{% else %}
+<a href="{% url 'login' %}" class="nav-link">Login</a>
+
+{% endif %}
